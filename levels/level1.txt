@@ -1,4 +1,4 @@
-; LEVEL 1 - Ascent to the Crown
+; LEVEL 1 - Event Horizon
 ; Lines that start with ';' are comments. Every other line is one row of tiles.
 ; One character = one tile. The bottom row is the floor of the world.
 ;

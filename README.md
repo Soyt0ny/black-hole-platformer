@@ -1,4 +1,4 @@
-# Ascent to the Crown
+# Event Horizon
 
 A 2.5D platformer level made with Three.js. It is the digital version of the paper level from Activity 02. It mixes two references: the clear teaching and the stomp of Super Mario Bros., and the speed, the wall jump and the "every attempt at once" replay of Super Meat Boy.
 
