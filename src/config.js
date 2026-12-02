@@ -4,7 +4,7 @@
 export const GRAVITY = 38;
 export const FALL_GRAVITY_MULT = 1.6;
 export const MAX_FALL_SPEED = 22;
-export const MOVE_SPEED = 10;
+export const MOVE_SPEED = 9;
 export const GROUND_ACCEL = 120;
 export const GROUND_DECEL = 150;
 export const AIR_ACCEL = 85;
@@ -54,7 +54,7 @@ export const BOSS_W = 1.8;
 export const BOSS_H = 2.6;
 export const BOSS_WALK_SPEED = [3, 3.8, 3, 3.5, 4];
 export const BOSS_INVULN = 1;
-export const BOSS_TELEGRAPH = 0.6;
+export const BOSS_TELEGRAPH = 0.8;
 export const BOSS_LEAP_VY = 15;
 export const BOSS_RECOVER = 1.3;
 export const BOSS_CHARGE_SPEED = 11;
