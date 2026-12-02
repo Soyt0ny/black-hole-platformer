@@ -10,8 +10,8 @@ export const GROUND_DECEL = 150;
 export const AIR_ACCEL = 85;
 export const JUMP_VELOCITY = 15;
 export const JUMP_CUT = 0.45;
-export const COYOTE_TIME = 0.1;
-export const JUMP_BUFFER_TIME = 0.12;
+export const COYOTE_TIME = 0.14;
+export const JUMP_BUFFER_TIME = 0.15;
 export const PLAYER_W = 0.7;
 export const PLAYER_H = 0.9;
 

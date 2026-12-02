@@ -41,6 +41,8 @@ canvas#game { display: block; width: 100vw; height: 100vh; }
 
 .hud-boss { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: none; gap: 10px; }
 .hud-boss.on { display: flex; }
+.hud-progress { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); width: min(40vw, 360px); height: 8px; border-radius: 5px; background: rgba(0, 0, 0, 0.45); border: 2px solid rgba(255, 255, 255, 0.7); overflow: hidden; }
+.progress-fill { width: 0; height: 100%; background: linear-gradient(#fff3b0, #ffc928); transition: width 0.2s; }
 .pip { width: 34px; height: 34px; border-radius: 8px; background: #ff4d4d; border: 3px solid #fff; box-shadow: 0 0 12px #ff1744; transition: all 0.2s; }
 .pip.lost { background: rgba(0, 0, 0, 0.5); box-shadow: none; border-color: rgba(255, 255, 255, 0.35); transform: scale(0.8); }
 

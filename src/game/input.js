@@ -1,6 +1,7 @@
 const LEFT = ['ArrowLeft', 'KeyA'];
 const RIGHT = ['ArrowRight', 'KeyD'];
 const JUMP = ['Space', 'ArrowUp', 'KeyW'];
+export const PAUSE = ['KeyP', 'Escape'];
 
 export function createInput(target = window) {
   const down = new Set();

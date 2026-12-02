@@ -3,7 +3,7 @@ import levelText from '../levels/level1.txt?raw';
 import { createMusic } from './audio/music.js';
 import { toggleMute, unlockAudio } from './audio/sfx.js';
 import { ZONE_LAVA_X, ZONE_SUNSET_X } from './config.js';
-import { createInput } from './game/input.js';
+import { createInput, PAUSE } from './game/input.js';
 import { countCoins, createWorld } from './game/world.js';
 import { parseLevel } from './level/parseLevel.js';
 import { loadModels } from './render/models.js';
@@ -14,7 +14,7 @@ const STEP = 1 / 120;
 const HITSTOP = { stomp: 0.05, bossHit: 0.12, bossDefeated: 0.25 };
 
 const $ = (id) => document.getElementById(id);
-const screens = { loading: $('loading'), title: $('title'), replay: $('replay'), end: $('end') };
+const screens = { loading: $('loading'), title: $('title'), replay: $('replay'), end: $('end'), pause: $('pause') };
 
 function showScreen(name) {
   Object.entries(screens).forEach(([key, el]) => { el.hidden = key !== name; });
@@ -46,8 +46,17 @@ async function boot() {
   let state = 'title';
   let freeze = 0;
   let replay = null;
+  let paused = false;
+
+  function setPaused(value) {
+    paused = value;
+    input.clearLatch();
+    if (value) showScreen('pause');
+    else showScreen(null);
+  }
 
   function newRun() {
+    paused = false;
     view.stopReplay();
     replay = null;
     world = createWorld(level, { intro: true });
@@ -83,6 +92,17 @@ async function boot() {
     unlockAudio();
     music.start();
     if (code === 'KeyM') toggleMute();
+    if (state === 'play' && PAUSE.includes(code)) {
+      setPaused(!paused);
+      return;
+    }
+    if (paused) {
+      if (code === 'KeyR') {
+        setPaused(false);
+        newRun();
+      }
+      return;
+    }
     if ((state === 'title' || state === 'end') && (code === 'Space' || code === 'Enter')) newRun();
     else if (state === 'replay' && (code === 'Space' || code === 'Enter')) showEnd();
     else if (state === 'play' && code === 'KeyR') newRun();
@@ -102,7 +122,7 @@ async function boot() {
     const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
     t += dt;
-    if (state === 'play') {
+    if (state === 'play' && !paused) {
       if (freeze > 0) freeze -= dt;
       else acc += dt;
       while (acc >= STEP) {

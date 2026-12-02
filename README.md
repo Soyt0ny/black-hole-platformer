@@ -13,6 +13,7 @@ The level teaches one mechanic without text: the **variable jump** (tap = short 
 | Wall jump | push into a wall, then press jump |
 | Restart the level | `R` |
 | Mute | `M` |
+| Pause / resume | `P` or `Esc` |
 
 Beat the level and the end screen replays every attempt you made, all at the same time: each try is a ghost that dies where you died, like Super Meat Boy. Press `Space` to skip it.
 
